@@ -151,7 +151,10 @@ class AdvancedLaneEngine:
         offset = ((self.width / 2.0) - lane_center) * self.xm_per_pix
 
         y_eval = np.max(ploty)
-        curvature = ((1 + (2 * avg_left_fit[0] * y_eval * self.ym_per_pix + avg_left_fit[1])**2)**1.5) / np.absolute(2 * avg_left_fit[0] + 1e-6)
+        # Piksel cinsinden katsayilar metreye cevrilir, yaricap metre olarak hesaplanir
+        A = avg_left_fit[0] * self.xm_per_pix / self.ym_per_pix**2
+        B = avg_left_fit[1] * self.xm_per_pix / self.ym_per_pix
+        curvature = (1 + (2 * A * y_eval * self.ym_per_pix + B)**2)**1.5 / (abs(2 * A) + 1e-6)
 
         return result, curvature, offset
 
